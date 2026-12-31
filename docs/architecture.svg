@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+<style>
+.h{font-size:24px;font-weight:700;fill:#0f172a}.t{font-size:18px;fill:#475569}.l{font-size:17px;font-weight:600;fill:#334155}
+.b{fill:#fff;stroke:#94a3b8;stroke-width:2}.o{fill:#e0e7ff;stroke:#4f46e5;stroke-width:2.5}.p{fill:#ccfbf1;stroke:#0f766e;stroke-width:2.5}
+.w{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#a)}.u{stroke:#0f766e;stroke-width:3;fill:none;marker-end:url(#g)}.d{stroke:#94a3b8;stroke-width:2;stroke-dasharray:6 6;fill:none;marker-end:url(#a)}
+.c{text-anchor:middle}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<text x="60" y="66" font-size="38" font-weight="700" fill="#0f172a">Repo market on Blend</text>
+<text x="60" y="102" font-size="21" fill="#475569">Turn tokenized Treasuries into stablecoins for a fixed term, then buy them back at a price agreed on day one.</text>
+
+<rect x="405" y="272" width="740" height="210" rx="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="425" y="260" font-size="18" font-weight="700" fill="#4f46e5">What we built</text>
+
+<rect class="b" x="60" y="300" width="220" height="155" rx="12"/>
+<text class="h c" x="170" y="342">Borrower</text><text class="t c" x="170" y="374">Brings one of:</text><text class="t c" x="170" y="400">USTRY, USDY,</text><text class="t c" x="170" y="426">deJTRSY, CETES</text>
+
+<rect class="o" x="430" y="300" width="290" height="155" rx="12"/>
+<text class="h c" x="575" y="342">Market contract</text><text class="t c" x="575" y="374">Approved pairs, haircuts</text><text class="t c" x="575" y="400">Fixed price and maturity</text><text class="t c" x="575" y="426">Default rules</text>
+
+<rect class="o" x="870" y="300" width="250" height="155" rx="12"/>
+<text class="h c" x="995" y="342">Position contract</text><text class="t c" x="995" y="374">One per repo</text><text class="t c" x="995" y="400">Isolates each repo's</text><text class="t c" x="995" y="426">collateral and debt</text>
+
+<rect class="p" x="1290" y="300" width="250" height="155" rx="12"/>
+<text class="h c" x="1415" y="342">Blend pool</text><text class="t c" x="1415" y="374">Holds collateral</text><text class="t c" x="1415" y="400">Lends USDC and EURC</text><text class="t c" x="1415" y="426">Runs liquidations</text>
+
+<rect class="b" x="1290" y="140" width="250" height="80" rx="12"/>
+<text class="h c" x="1415" y="173">Stablecoin lenders</text><text class="t c" x="1415" y="201">Earn interest from Blend</text>
+<rect class="b" x="870" y="140" width="250" height="80" rx="12"/>
+<text class="h c" x="995" y="173">Price oracle</text><text class="t c" x="995" y="201">Prices for every token</text>
+
+<path class="w" d="M280 377H428"/><text class="l c" x="343" y="364">Treasuries</text>
+<path class="w" d="M720 377H868"/><text class="l c" x="795" y="364">Treasuries</text>
+<path class="w" d="M1120 377H1288"/><text class="l c" x="1217" y="340">Deposit,</text><text class="l c" x="1217" y="364">then borrow</text>
+<path class="u" d="M1415 220V298"/><text class="l" x="1428" y="265" style="fill:#0f766e">USDC, EURC</text>
+<path class="d" d="M870 180H575V298"/><path class="d" d="M1120 180H1205V318H1288" />
+<path class="u" d="M1415 455V520H170V457"/>
+<rect x="610" y="505" width="370" height="30" fill="#f8fafc"/><text class="l c" x="795" y="526" style="fill:#0f766e">USDC or EURC goes straight to the borrower</text>
+
+<text x="60" y="600" font-size="24" font-weight="700" fill="#0f172a">How a repo ends</text>
+<text x="60" y="630" class="t">Example: 10,000 Treasury tokens at $1, borrowing USDC, 5% haircut, 5% yearly rate, 30 days. The borrower gets 9,500 USDC on day one.</text>
+
+<g>
+<rect class="b" x="60" y="655" width="480" height="165" rx="12"/><rect x="60" y="655" width="8" height="165" fill="#0f766e"/>
+<text class="h" x="90" y="694">1. Buyback</text><text class="t" x="90" y="728">Borrower pays 9,539.04 USDC by the deadline.</text><text class="t" x="90" y="754">Blend is repaid and all 10,000 tokens return.</text><text class="l" x="90" y="792" style="fill:#0f766e">Total cost: 39.04 USDC</text>
+<rect class="b" x="560" y="655" width="480" height="165" rx="12"/><rect x="560" y="655" width="8" height="165" fill="#b45309"/>
+<text class="h" x="590" y="694">2. Default</text><text class="t" x="590" y="728">The deadline passes. Anyone can pay the debt</text><text class="t" x="590" y="754">for Treasuries of equal value plus 1%.</text><text class="l" x="590" y="792" style="fill:#b45309">Borrower gets the rest back</text>
+<rect class="b" x="1060" y="655" width="480" height="165" rx="12"/><rect x="1060" y="655" width="8" height="165" fill="#b91c1c"/>
+<text class="h" x="1090" y="694">3. Liquidation</text><text class="t" x="1090" y="728">Treasuries fall too far before the deadline.</text><text class="t" x="1090" y="754">Blend auctions some or all of the collateral.</text><text class="l" x="1090" y="792" style="fill:#b91c1c">Borrower owes only for what is left</text>
+</g>
+<text x="60" y="866" class="t">Built on Stellar with Soroban and Blend's Rust SDK. Tested locally against Blend's real pool contract, with mock tokens.</text>
+</svg>

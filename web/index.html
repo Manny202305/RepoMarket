@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo market on Blend</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Repo market</h1>
+      <p>Turn tokenized Treasuries into stablecoins, then buy them back at a price agreed today.</p>
+    </div>
+    <div id="wallet">
+      <button id="connect" class="secondary">Connect Freighter</button>
+      <button id="demo-wallet" class="secondary">Use a demo wallet</button>
+      <div id="account" hidden>
+        <a id="address" target="_blank" rel="noopener"></a>
+        <button id="disconnect" class="link">Disconnect</button>
+      </div>
+    </div>
+  </header>
+  <p class="notice">Stellar testnet. All tokens and prices are mocks with no real value.</p>
+
+  <p id="status" role="status" hidden></p>
+
+  <main>
+    <section class="panel" aria-labelledby="open-title">
+      <h2 id="open-title">Open a repo</h2>
+      <form id="form">
+        <div class="row">
+          <label>You bring
+            <span class="field"><input id="quantity" inputmode="decimal" autocomplete="off" value="1000">
+            <select id="collateral" aria-label="Collateral token"></select></span>
+          </label>
+          <label>You get <select id="cash"></select></label>
+        </div>
+        <p id="balance" class="hint"></p>
+        <div class="row">
+          <label>For how long
+            <select id="term">
+              <option value="120">2 minutes (demo)</option>
+              <option value="604800">7 days</option>
+              <option value="2592000" selected>30 days</option>
+              <option value="7776000">90 days</option>
+            </select>
+          </label>
+          <label>Haircut (%) <input id="haircut" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <p id="haircut-hint" class="hint"></p>
+
+        <dl id="quote" aria-live="polite">
+          <div class="big"><dt>You receive now</dt><dd id="q-now">–</dd></div>
+          <div class="big"><dt>You buy back for</dt><dd id="q-back">–</dd></div>
+          <div><dt>Cost</dt><dd id="q-cost">–</dd></div>
+          <div><dt>Price used</dt><dd id="q-price">–</dd></div>
+          <div><dt>Buy back by</dt><dd id="q-date">–</dd></div>
+        </dl>
+        <p id="quote-error" class="error" role="alert"></p>
+        <button id="open" type="submit" disabled>Connect a wallet to open</button>
+        <button id="tokens" type="button" class="secondary" hidden>Get test tokens</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="repos-title">
+      <div class="title"><h2 id="repos-title">Your repos</h2><button id="refresh" class="link">Refresh</button></div>
+      <div id="repos"><p class="hint">Connect a wallet to see your repos.</p></div>
+    </section>
+  </main>
+
+  <footer>Market contract: <a id="market" target="_blank" rel="noopener"></a></footer>
+
+  <script src="vendor/stellar-sdk.min.js"></script>
+  <script src="vendor/freighter-api.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

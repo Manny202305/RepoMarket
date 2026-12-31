@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["contracts/market", "contracts/position"]
+
+[workspace.dependencies]
+soroban-sdk = "25.0.1"
+blend-contract-sdk = "2.25.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+panic = "abort"
+lto = true
+codegen-units = 1
